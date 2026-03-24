@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task App</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}">
+</head>
+
+<body>
+    <div class="container mt-4">
+        <h1 class="mb-4">Task App</h1>
+        <div id="error-message" class="alert alert-danger d-none" role="alert"></div>
+        <div class="mb-3">
+            <input type="text" id="title" placeholder="Title" class="form-control">
+        </div>
+        <div class="mb-3">
+            <input type="text" id="description" class="form-control" placeholder="Description">
+        </div>
+
+        <button id="btn-add-task" class="btn btn-primary">Add Task</button>
+
+        <hr>
+
+
+        <ul id="task-list" class="list-group"></ul>
+
+        <div class="modal fade" id="editTaskModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div id="modal-error-message" class="alert alert-danger d-none" role="alert"></div>
+                    <div class="modal-header">
+
+                        <h5 class="modal-title">Edit Task</h5>
+
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+
+                    <div class="modal-body">
+                        <input type="hidden" id="edit-task-id">
+
+                        <div class="mb-3">
+                            <label for="edit-title" class="form-label">Title</label>
+                            <input type="text" id="edit-title" class="form-control">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="edit-description" class="form-label">Description</label>
+                            <input type="text" id="edit-description" class="form-control">
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary" id="save-task-changes">Save changes</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+        <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+        <script src="{{ url_for('static', filename='js/ui.js') }}"></script>
+        <script src="{{ url_for('static', filename='js/tasks.js') }}"></script>
+    </div>
+</body>
+
+</html>
