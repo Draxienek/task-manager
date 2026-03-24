@@ -4,10 +4,10 @@ app = create_app()
 
 if __name__ == "__main__":
     app.run(debug=True)
-# https://www.python.org/downloads/
-# python -m venv .venv // linux : source .venv/bin/activate
-# pip install -r requirements.txt
-# set FLASK_APP=run.py // linux : export FLASK_APP=run.py
-# flask db init
-# flask db migrate -m "Initial migration"
-# flask db upgrade
+# 1 https://www.python.org/downloads/
+# 2 python -m venv .venv // linux : source .venv/bin/activate
+# 3 pip install -r requirements.txt
+# 4 set FLASK_APP=run.py // linux : export FLASK_APP=run.py
+# 5 flask db init
+# 6 flask db migrate -m "Initial migration"
+# 7 flask db upgrade
